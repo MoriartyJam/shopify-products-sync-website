@@ -141,6 +141,17 @@ def index_html():
     return redirect("/", code=301)
 
 
+@app.route("/integrations")
+def integrations():
+    return send_from_directory(".", "integrations.html")
+
+
+@app.route("/integrations/")
+@app.route("/integrations.html")
+def integrations_redirect():
+    return redirect("/integrations", code=301)
+
+
 @app.route("/blog")
 def blog_index():
     base_url = get_public_base_url()
@@ -185,6 +196,11 @@ def blog_post_slash(slug):
     return redirect(f"/blog/{normalized_slug}", code=301)
 
 
+@app.route("/favicon.ico")
+def favicon_ico():
+    return redirect("/favicon.svg", code=301)
+
+
 @app.route("/robots.txt")
 def robots():
     base_url = get_public_base_url()
@@ -214,6 +230,18 @@ def sitemap():
     <priority>1.0</priority>
   </url>"""
     ]
+
+    integrations_path = os.path.join(app.root_path, "integrations.html")
+    if os.path.exists(integrations_path):
+        integrations_updated = datetime.fromtimestamp(os.path.getmtime(integrations_path), tz=timezone.utc).date().isoformat()
+        rows.append(
+            f"""  <url>
+    <loc>{base_url}/integrations</loc>
+    <lastmod>{integrations_updated}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>"""
+        )
 
     if posts:
         latest_blog = max(p["updated_iso"] for p in posts)

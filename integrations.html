@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Синхронізація Shopify з 1С, BAS, Торгсофт — інтеграції | QuantumWebs</title>
+  <meta name="description" content="Інтеграція Shopify з 1С та Торгсофт: автоматична синхронізація товарів, цін, залишків і замовлень у реальному часі без ручної роботи." />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="theme-color" content="#f4f8ff" />
+  <link rel="canonical" href="https://quantumwebs.tech/integrations" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Синхронізація Shopify та 1С/Торгсофт — QuantumWebs" />
+  <meta property="og:description" content="Автоматизуйте Shopify: синхронізація з 1С/Торгсофт, актуальні ціни та залишки, двосторонній обмін замовленнями і мінімум помилок." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:url" content="https://quantumwebs.tech/integrations" />
+  <meta property="og:site_name" content="QuantumWebs" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Синхронізація Shopify та 1С/Торгсофт — QuantumWebs" />
+  <meta name="twitter:description" content="Інтеграція Shopify з 1С та Торгсофт: автоматична синхронізація товарів, цін, залишків і замовлень." />
+  <meta name="twitter:url" content="https://quantumwebs.tech/integrations" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11056829836"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'AW-11056829836');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Синхронізація Shopify з 1С, BAS, Торгсофт та CRM",
+    "serviceType": "Інтеграція Shopify з обліковими системами",
+    "url": "https://quantumwebs.tech/integrations",
+    "areaServed": "UA",
+    "provider": { "@type": "Organization", "name": "QuantumWebs", "url": "https://quantumwebs.tech/" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Головна", "item": "https://quantumwebs.tech/" },
+      { "@type": "ListItem", "position": 2, "name": "Інтеграції", "item": "https://quantumwebs.tech/integrations" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Скільки коштує синхронізація 1С, BAS, Торгсофт, ULTRA або іншої системи з Shopify?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Залежить від обсягу каталогу, кількості джерел, частоти обміну та складності правил. Після короткого брифу даємо діапазон, план і ризики."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чому варто інтегрувати Shopify з 1С чи ТоргСофт?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Без інтеграції менеджери переносять замовлення вручну, через що з’являються втрати заявок, помилки в цінах і статусах та повільна обробка. Інтеграція автоматично синхронізує товари, залишки, замовлення і статуси між системами, зменшує помилки та прискорює виконання замовлень."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чи робите синхронізацію Shopify з Amazon, eBay, Etsy, Rozetka, Prom?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Так, якщо є доступний API, фід або стабільний конектор. Найчастіше налаштовуємо каталог, ціни, залишки, імпорт замовлень та статуси між каналами."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чи є підтримка після запуску?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Так. Супроводжуємо інтеграцію, відстежуємо помилки обміну, доопрацьовуємо правила й адаптуємо рішення під зміни Shopify та вашої облікової системи."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Що потрібно від вас на старті?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Приклад товарів і варіацій, доступи до Shopify та системи-джерела, опис правил обміну (що і коли оновлювати), бажаний термін запуску."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Перейти до контенту</a>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="/" aria-label="QuantumWebs — на головну">
+        <img class="brand__logo" src="/favicon.svg" width="40" height="40" alt="" />
+        <span class="brand__text">
+          <strong>Quantum<span>Webs</span></strong>
+          <small>Офіційний партнер Shopify</small>
+        </span>
+      </a>
+
+      <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="menu">
+        <a href="/#solutions">AI-рішення</a>
+        <a href="/integrations" aria-current="page">Інтеграції</a>
+        <a href="#cases">Кейси</a>
+        <a href="#process">Процес</a>
+        <a href="#faq">FAQ</a>
+        <a href="/blog">Блог</a>
+        <a class="btn btn--sm" href="#contact">Безкоштовний аудит</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <nav class="crumbs" aria-label="Хлібні крихти"><a href="/">Головна</a> <span aria-hidden="true">/</span> <span>Інтеграції</span></nav>
+          <h1>Синхронізація Shopify з 1С, BAS, Торгсофт та CRM</h1>
+          <p class="lead">
+            Працюєте на Shopify, але частина процесів ведеться в інших сервісах? Через це виникають помилки
+            в цінах і залишках, затримки з обробкою замовлень і зайва ручна робота. Ми налаштовуємо
+            автоматизацію Shopify під ваші задачі: передача та оновлення товарів, цін і кількості, обмін
+            замовленнями для обліку, інтеграція оплати й доставки, кастомізація Checkout та атрибуція.
+            У підсумку ви отримуєте стабільний обмін даними, менше операційних помилок і більше часу
+            на розвиток продажів.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn" href="#contact">Запросити консультацію</a>
+            <a class="btn btn--ghost" href="#process">Як проходить процес</a>
+          </div>
+          <p class="note"><a href="/">Інтеграції — фундамент для AI-автоматизації: дізнайтеся, що AI робить з цими даними →</a></p>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat__num">7–14</div>
+              <div class="stat__label">днів на запуск базової синхронізації*</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">1С / BAS / CRM / Marketplaces</div>
+              <div class="stat__label">XML / JSON / API / Webhooks / CSV</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">Shopify</div>
+              <div class="stat__label">Products / Variants / Collections / Checkout / Conversion Summary</div>
+            </div>
+          </div>
+
+          <p class="note">*Термін значною мірою залежить від якості даних і кількості правил обміну.</p>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="hero__media">
+            <img
+              class="hero__gif"
+              src="https://cdn.shopify.com/s/files/1/0865/0847/0547/files/shopify-products-sync-animation-3-clean.gif?v=1770040994"
+              alt="Анімація синхронізації товарів Shopify"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDE ANCHORS like 01..04 -->
+    <aside class="side" aria-label="Навігація по розділах">
+      <a href="#s01" class="side__item" data-side="s01"><span>01</span><em>Що синхронізуємо</em></a>
+      <a href="#s02" class="side__item" data-side="s02"><span>02</span><em>Джерела даних</em></a>
+      <a href="#s03" class="side__item" data-side="s03"><span>03</span><em>Логіка обміну</em></a>
+      <a href="#s04" class="side__item" data-side="s04"><span>04</span><em>Кейси</em></a>
+    </aside>
+
+    <!-- 01 -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head" id="s01" data-section>
+          <h2>01. Що саме ми синхронізуємо в Shopify</h2>
+          <p>
+            Налаштовуємо обмін даними між вашою обліковою системою та Shopify так, щоб каталог залишався
+            актуальним: товари, варіанти, колекції, ціни й залишки оновлюються за бізнес-правилами,
+            а Checkout та атрибуція працюють коректно.
+          </p>
+        </div>
+
+        <div class="grid cards">
+          <article class="card">
+            <h3>Товари та варіації</h3>
+            <p>Створення та оновлення продуктів, SKU, опцій (розмір/колір), зображень, описів, тегів і SEO-полів.</p>
+          </article>
+          <article class="card">
+            <h3>Колекції та структура каталогу</h3>
+            <p>Прив’язка до колекцій, правила автоматичних колекцій, контроль дублювань і чиста структура вітрини.</p>
+          </article>
+          <article class="card">
+            <h3>Ціни й залишки</h3>
+            <p>Передача прайсів, акційних цін, залишків по складах та статусів доступності в потрібній періодичності.</p>
+          </article>
+          <article class="card">
+            <h3>Замовлення та статуси</h3>
+            <p>Передача замовлень у CRM/ERP, синхронізація статусів і контроль етапів обробки без ручних дій.</p>
+          </article>
+          <article class="card">
+            <h3>Checkout, оплата і доставка</h3>
+            <p>Кастомізація Checkout, інтеграції платіжних і логістичних сервісів, передача трекінгу та статусів.</p>
+          </article>
+          <article class="card">
+            <h3>Атрибуція та аналітика</h3>
+            <p>Налаштування атрибуції, аналітики каналів і подій, щоб бачити шлях клієнта та ROI кожного джерела.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head" id="s02" data-section>
+          <h2>02. Які інтеграції найчастіше шукають для Shopify</h2>
+          <p>
+            Працюємо з 1С, BAS, Торгсофт, ULTRA, KeyCRM, МойСклад, ERP/CRM/PIM, маркетплейс-агрегаторами
+            та сайтами інших компаній. Найчастіші запити: вигрузка товарів у Shopify, синхронізація залишків,
+            оновлення цін, імпорт замовлень і синхронізація каталогу між Shopify та маркетплейсами. Якщо у вас
+            інший сервіс або кастомна система, інтегруємо її за запитом клієнта під конкретні бізнес-цілі.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="panel">
+            <h3>Що отримує бізнес</h3>
+            <ul class="list">
+              <li>Автоматичне оновлення товарів, цін, фото та залишків між Shopify і системою обліку.</li>
+              <li>Двосторонній обмін замовленнями: створення в 1С/Торгсофт і повернення статусів у Shopify.</li>
+              <li>Інтеграція оплати й доставки: передача трекінгу, статусів і логіки обробки замовлень.</li>
+              <li>Кастомізація Checkout під ваш процес для зручного та конверсійного оформлення покупки.</li>
+              <li>Налаштування атрибуції та аналітики для контролю джерел трафіку, заявок і продажів.</li>
+              <li>Контроль залишків у реальному часі та захист від надпродажів.</li>
+              <li>Економія часу менеджерів і мінімум помилок через відмову від ручного копіювання.</li>
+              <li>Єдина база клієнтів і замовлень для швидкої аналітики та рішень.</li>
+            </ul>
+
+            <div class="tags">
+              <span class="tag">1С / BAS</span>
+              <span class="tag">Торгсофт / ULTRA</span>
+              <span class="tag">KeyCRM / МойСклад</span>
+              <span class="tag">Amazon / eBay / Etsy</span>
+              <span class="tag">Rozetka / Prom</span>
+            </div>
+          </div>
+
+          <div class="panel panel--glass">
+            <h3>Як будуємо інтеграцію</h3>
+            <ol class="steps">
+              <li><strong>Аудит процесів і даних:</strong> аналізуємо ваші системи, формати, обов’язкові поля, ідентифікатори та бізнес-правила обміну.</li>
+              <li><strong>Проєктування логіки обміну:</strong> визначаємо мапінг полів для товарів, варіантів, колекцій, замовлень, Checkout, оплати та доставки.</li>
+              <li><strong>Розробка інтеграції:</strong> реалізуємо обмін через API, webhooks і черги, додаємо валідації та контроль стабільності.</li>
+              <li><strong>Тестування сценаріїв:</strong> перевіряємо edge-case кейси, коректність атрибуції, статусів і журналів помилок.</li>
+              <li><strong>Запуск і розвиток:</strong> виводимо в продакшн, налаштовуємо моніторинг, підтримку та масштабування під ріст бізнесу.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head" id="s03" data-section>
+          <h2>03. Кастомна логіка синхронізації під ваш бізнес</h2>
+          <p>
+            Якщо стандартний обмін не підходить, додаємо правила саме під ваш процес:
+            пріоритет складів, фільтрація товарів, обмеження за брендом, мовами, каналами продажу.
+          </p>
+        </div>
+
+        <div class="grid cards">
+          <article class="card">
+            <h3>Правила оновлення</h3>
+            <p>Що оновлюємо завжди, що тільки при змінах, що блокуємо вручну в Shopify.</p>
+          </article>
+          <article class="card">
+            <h3>Синхронізація складів</h3>
+            <p>Залишки по локаціях, резерви, правила "0 при відсутності", контроль розсинхрону.</p>
+          </article>
+          <article class="card">
+            <h3>Логи та контроль</h3>
+            <p>Журнал обміну, статуси, помилки, повторні відправки, ручний перезапуск пакетів.</p>
+          </article>
+        </div>
+
+        <div class="cta-line">
+          <div>
+            <h3 class="cta-line__title">Потрібна синхронізація 1С, BAS, Торгсофт, ULTRA або іншого сервісу з Shopify?</h3>
+            <p class="cta-line__text">Покажемо робочу схему інтеграції та підберемо сервіси, які реально оптимізують ваші процеси.</p>
+          </div>
+          <a class="btn btn--ghost" href="#contact">Написати нам</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: CASES -->
+    <section class="section section--alt" id="cases">
+      <div class="container">
+        <div class="section__head" id="s04" data-section>
+          <h2>04. Приклади наших кейсів синхронізації</h2>
+          <p>Нижче типові сценарії, які ми вже реалізовували в проєктах з інтеграції 1С, BAS, Торгсофт, ULTRA, CRM/ERP і Shopify.</p>
+        </div>
+
+        <div class="slider cases-slider" aria-roledescription="carousel">
+          <button class="slider__btn" id="prevCase" aria-label="Попередній кейс">‹</button>
+          <div class="slider__viewport cases__viewport" id="casesViewport">
+            <div class="cases__track" id="casesTrack">
+              <article class="case case--slide">
+                <div class="case__badge">1С → Shopify</div>
+                <h3>Каталог 30 000+ SKU</h3>
+                <p>Побудували пакетну передачу товарів і варіацій з контролем дублів та стабільним оновленням цін.</p>
+                <ul class="mini">
+                  <li>⌁ Products API</li><li>⌁ Bulk sync</li><li>⌁ Error logs</li>
+                </ul>
+              </article>
+
+              <article class="case case--slide">
+                <div class="case__badge">1С + Rozetka → Shopify</div>
+                <h3>Ціни та залишки з двох каналів</h3>
+                <p>Об’єднали дані з 1С і Rozetka: пріоритети оновлень, синхронізація залишків і коректна передача статусів.</p>
+                <ul class="mini">
+                  <li>⌁ Multi-source sync</li><li>⌁ Stock priority</li><li>⌁ Status mapping</li>
+                </ul>
+              </article>
+
+              <article class="case case--slide">
+                <div class="case__badge">Checkout → Shopify</div>
+                <h3>Розділення оплат для різних ФОП</h3>
+                <p>Налаштували логіку Checkout у Shopify, де платіжні системи автоматично розділяються за правилами для різних ФОП.</p>
+                <ul class="mini">
+                  <li>⌁ Checkout rules</li><li>⌁ Payment routing</li><li>⌁ Multi-FOP logic</li>
+                </ul>
+              </article>
+
+              <article class="case case--slide">
+                <div class="case__badge">Checkout + Attribution → Shopify</div>
+                <h3>Кастомна логіка атрибуції в Checkout</h3>
+                <p>Реалізували кастомну атрибуцію в зв’язці з Shopify Checkout: фіксація джерела, кампанії та ключового слова в замовленні для точної аналітики й оптимізації реклами.</p>
+                <ul class="mini">
+                  <li>⌁ Attribution logic</li><li>⌁ UTM mapping</li><li>⌁ Checkout events</li>
+                </ul>
+              </article>
+
+              <article class="case case--slide">
+                <div class="case__badge">BAS → Shopify</div>
+                <h3>Вивантаження статусів оплат і замовлень</h3>
+                <p>Налаштували передачу в Shopify статусів замовлень із BAS, включно з накладеним платежем і оплатою за реквізитами, щоб менеджери та клієнти бачили актуальний стан оплати в магазині.</p>
+                <ul class="mini">
+                  <li>⌁ Payment status sync</li><li>⌁ COD + Bank transfer</li><li>⌁ BAS → Shopify orders</li>
+                </ul>
+              </article>
+
+              <article class="case case--slide">
+                <div class="case__badge">Торгсофт → Shopify</div>
+                <h3>Стабільний обмін для retail</h3>
+                <p>Реалізували автоматичну синхронізацію Shopify та Торгсофт: створення нових товарів, оновлення існуючих, фото, кількість, метаполя та керування полями оновлення.</p>
+                <ul class="mini">
+                  <li>⌁ SKU validation</li><li>⌁ Inventory sync</li><li>⌁ Error logs</li>
+                </ul>
+              </article>
+
+              <article class="case case--slide">
+                <div class="case__badge">ULTRA → Shopify</div>
+                <h3>Варіації, фото і колекції</h3>
+                <p>Налаштували мапінг атрибутів у варіації та автоматичне розкладання по колекціях з медіаконтентом.</p>
+                <ul class="mini">
+                  <li>⌁ Variant mapping</li><li>⌁ Collections</li><li>⌁ Media sync</li>
+                </ul>
+              </article>
+
+              <article class="case case--slide">
+                <div class="case__badge">Powerbody → Shopify</div>
+                <h3>Імпорт продуктів з Powerbody</h3>
+                <p>Підтягнули товари, варіації, фото й характеристики продуктів Powerbody в Shopify зі стабільним оновленням залишків та цін.</p>
+                <ul class="mini">
+                  <li>⌁ Product feed</li><li>⌁ Variants sync</li><li>⌁ Stock + price</li>
+                </ul>
+              </article>
+
+              <article class="case case--slide">
+                <div class="case__badge">Сайти постачальників → Shopify</div>
+                <h3>Збір даних товарів з вебсайтів</h3>
+                <p>Налаштували збір і нормалізацію карток товарів з зовнішніх сайтів та автоматичну публікацію в Shopify.</p>
+                <ul class="mini">
+                  <li>⌁ Data parsing</li><li>⌁ Field mapping</li><li>⌁ Scheduled sync</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+          <button class="slider__btn" id="nextCase" aria-label="Наступний кейс">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section section--alt" id="process">
+      <div class="container">
+        <div class="section__head" data-section>
+          <h2>Як ми запускаємо синхронізацію</h2>
+          <p>Працюємо поетапно: аудит, мапінг, розробка, тестові прогони, запуск і підтримка.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timecard">
+            <div class="timecard__n">1</div>
+            <h3>Аудит</h3>
+            <p>Вивчаємо структуру даних джерела, бізнес-правила і ризики.</p>
+          </div>
+          <div class="timecard">
+            <div class="timecard__n">2</div>
+            <h3>Мапінг</h3>
+            <p>Описуємо відповідність полів: система → Shopify.</p>
+          </div>
+          <div class="timecard">
+            <div class="timecard__n">3</div>
+            <h3>Розробка</h3>
+            <p>API, черги, webhooks, обробка помилок, логи.</p>
+          </div>
+          <div class="timecard">
+            <div class="timecard__n">4</div>
+            <h3>Запуск</h3>
+            <p>Тестові обміни, валідація, безпечний перехід на прод.</p>
+          </div>
+          <div class="timecard">
+            <div class="timecard__n">5</div>
+            <h3>Підтримка</h3>
+            <p>Моніторинг, оптимізація швидкості і нові правила синхронізації.</p>
+          </div>
+        </div>
+
+        <div class="tech">
+          <span class="tag">Shopify Admin API</span>
+          <span class="tag">1С / BAS / Торгсофт / ULTRA API</span>
+          <span class="tag">Amazon SP-API / Marketplace APIs</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Queues</span>
+          <span class="tag">CI/CD</span>
+          <span class="tag">Observability</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head" data-section>
+          <h2>Відгуки клієнтів по синхронізації</h2>
+          <p>Короткі цитати з проєктів, де запускали передачу товарів, варіацій і залишків у Shopify.</p>
+        </div>
+
+        <div class="slider" aria-roledescription="carousel">
+          <button class="slider__btn" id="prevReview" aria-label="Попередній відгук">‹</button>
+          <div class="slider__viewport reviews__viewport" id="reviewViewport">
+            <div class="reviews__track" id="reviewTrack">
+              <article class="review review--slide">
+                <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+                <p>“Після інтеграції Shopify з 1С ми прибрали ручне копіювання товарів і замовлень. Ціни та залишки оновлюються автоматично, а помилок стало в рази менше.”</p>
+                <div class="review__who">
+                  <strong>Олена</strong> <span>• eCommerce, Україна</span>
+                </div>
+              </article>
+              <article class="review review--slide">
+                <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+                <p>“Команда налаштувала обмін між BAS і Shopify під наші правила. Менеджери бачать актуальні статуси, а обробка замовлень стала помітно швидшою.”</p>
+                <div class="review__who">
+                  <strong>Андрій</strong> <span>• Retail, Київ</span>
+                </div>
+              </article>
+              <article class="review review--slide">
+                <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+                <p>“Для нас зробили розділення платіжних систем у Checkout для різних ФОП. Логіка працює стабільно, а оформлення замовлень стало прозорим для клієнтів.”</p>
+                <div class="review__who">
+                  <strong>Наталія</strong> <span>• D2C, Україна</span>
+                </div>
+              </article>
+              <article class="review review--slide">
+                <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+                <p>“Реалізували передачу статусів оплат із BAS у Shopify: накладений платіж і оплата за реквізитами відображаються коректно. Це сильно зняло навантаження з команди.”</p>
+                <div class="review__who">
+                  <strong>Михайло</strong> <span>• Multi-brand, Україна</span>
+                </div>
+              </article>
+              <article class="review review--slide">
+                <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+                <p>“Налаштували кастомну атрибуцію в зв’язці з Shopify Checkout. Тепер бачимо реальні джерела заявок і можемо точніше оптимізувати рекламу.”</p>
+                <div class="review__who">
+                  <strong>David</strong> <span>• Performance Marketing, ЄС</span>
+                </div>
+              </article>
+              <article class="review review--slide">
+                <div class="review__stars" aria-label="5 з 5">★★★★★</div>
+                <p>“Після запуску синхронізації з Торгсофт каталог став стабільним: товари, фото, ціни та залишки оновлюються без ручних правок.”</p>
+                <div class="review__who">
+                  <strong>Ірина</strong> <span>• Retail, Україна</span>
+                </div>
+              </article>
+            </div>
+          </div>
+          <button class="slider__btn" id="nextReview" aria-label="Наступний відгук">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--alt" id="faq">
+      <div class="container">
+        <div class="section__head" data-section>
+          <h2>FAQ</h2>
+          <p>Відповіді на популярні питання перед запуском інтеграції.</p>
+        </div>
+
+        <div class="accordion" id="accordion">
+          <details class="acc" open>
+            <summary>Скільки коштує синхронізація 1С, BAS, Торгсофт, ULTRA або іншої системи з Shopify?</summary>
+            <div class="acc__body">
+              Залежить від обсягу каталогу, кількості джерел, частоти обміну та складності правил.
+              Після короткого брифу даємо діапазон, план і ризики.
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Чому варто інтегрувати Shopify з 1С чи ТоргСофт?</summary>
+            <div class="acc__body">
+              Без інтеграції менеджери переносять замовлення вручну, через що з’являються втрати заявок, помилки
+              в цінах і статусах та повільна обробка. Інтеграція автоматично синхронізує товари, залишки,
+              замовлення і статуси між системами, зменшує помилки та прискорює виконання замовлень.
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Чи робите синхронізацію Shopify з Amazon, eBay, Etsy, Rozetka, Prom?</summary>
+            <div class="acc__body">
+              Так, якщо є доступний API, фід або стабільний конектор. Найчастіше налаштовуємо каталог, ціни,
+              залишки, імпорт замовлень та статуси між каналами.
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Чи є підтримка після запуску?</summary>
+            <div class="acc__body">
+              Так. Супроводжуємо інтеграцію, відстежуємо помилки обміну, доопрацьовуємо правила
+              й адаптуємо рішення під зміни Shopify та вашої облікової системи.
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>Що потрібно від вас на старті?</summary>
+            <div class="acc__body">
+              Приклад товарів і варіацій, доступи до Shopify та системи-джерела, опис правил обміну
+              (що і коли оновлювати), бажаний термін запуску.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--dark section--cta" id="contact">
+      <div class="container">
+        <div class="section__head" data-section>
+          <h2>Обговоримо вашу синхронізацію</h2>
+          <p>Залиште контакт — підготуємо технічний підхід для передачі товарів, варіацій і колекцій у Shopify.</p>
+        </div>
+
+        <div class="contact">
+          <form class="contact__form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="name">Ім’я*</label>
+              <input id="name" name="name" type="text" placeholder="Напр.: Олексій" required minlength="2" autocomplete="name" />
+              <small class="error" data-err-for="name"></small>
+            </div>
+
+            <div class="field">
+              <label for="email">E-mail*</label>
+              <input id="email" name="email" type="email" placeholder="name@email.com" required autocomplete="email" />
+              <small class="error" data-err-for="email"></small>
+            </div>
+
+            <div class="field">
+              <label for="messenger">Telegram або телефон</label>
+              <input id="messenger" name="messenger" type="text" placeholder="@username або +380…" autocomplete="tel" />
+              <small class="error" data-err-for="messenger"></small>
+            </div>
+
+            <div class="field">
+              <label for="store_url">Посилання на магазин*</label>
+              <input id="store_url" name="store_url" type="text" placeholder="yourstore.com" required inputmode="url" autocomplete="url" />
+              <small class="error" data-err-for="store_url"></small>
+            </div>
+
+            <div class="field">
+              <label for="platform">Платформа магазину*</label>
+              <select id="platform" name="platform" required>
+                <option value="" selected disabled>Оберіть платформу</option>
+                <option value="shopify">Shopify</option>
+                <option value="shopify_plus">Shopify Plus</option>
+                <option value="other">Інша</option>
+              </select>
+              <small class="error" data-err-for="platform"></small>
+            </div>
+
+            <div class="field">
+              <label for="orders_volume">Замовлень на місяць</label>
+              <select id="orders_volume" name="orders_volume">
+                <option value="" selected>Не вказано</option>
+                <option value="lt100">До 100</option>
+                <option value="100-500">100–500</option>
+                <option value="500-2000">500–2000</option>
+                <option value="gt2000">Понад 2000</option>
+              </select>
+              <small class="error" data-err-for="orders_volume"></small>
+            </div>
+
+            <p class="form-warn field--full" id="platformWarn" hidden>
+              Ми працюємо тільки з Shopify і Shopify Plus. Якщо плануєте переїзд на Shopify — напишіть про це в задачі, і ми допоможемо.
+            </p>
+
+            <fieldset class="field field--full checks">
+              <legend>Що хочете автоматизувати</legend>
+              <label class="check"><input type="checkbox" name="interests" value="abandoned_checkout" /> Кинуті чекаути</label>
+              <label class="check"><input type="checkbox" name="interests" value="churn" /> Прогноз відтоку</label>
+              <label class="check"><input type="checkbox" name="interests" value="stock" /> Розумні залишки</label>
+              <label class="check"><input type="checkbox" name="interests" value="discounts" /> Розумні знижки</label>
+              <label class="check"><input type="checkbox" name="interests" value="returns" /> Ризик повернення</label>
+              <label class="check"><input type="checkbox" name="interests" value="integrations" checked /> Інтеграції</label>
+              <label class="check"><input type="checkbox" name="interests" value="other" /> Інше</label>
+            </fieldset>
+
+            <div class="field field--full">
+              <label for="message">Коротко про задачу</label>
+              <textarea id="message" name="message" rows="4" placeholder="Що болить зараз, які системи використовуєте (1С / BAS / Торгсофт / CRM)"></textarea>
+              <small class="error" data-err-for="message"></small>
+            </div>
+
+            <button class="btn btn--sm" type="submit">Надіслати</button>
+          </form>
+
+          <div class="contact__info">
+            <div class="infoCard">
+              <h3>Контакти по інтеграції</h3>
+              <p><strong>Email:</strong> <a href="mailto:quantumwebs.official@gmail.com">quantumwebs.official@gmail.com</a></p>
+              <p><strong>Локація:</strong> Україна • віддалено</p>
+              <div class="infoCard__links">
+                <a href="#top">↑ На початок</a>
+                <a href="#cases">Кейси</a>
+                <a href="#process">Процес</a>
+              </div>
+            </div>
+
+            <div class="infoCard infoCard--soft">
+              <h3>Що підготувати</h3>
+              <ul class="list">
+                <li>Посилання на магазин або dev store</li>
+                <li>Опис бізнес-логіки + приклади</li>
+                <li>Сервіси для інтеграції (якщо є)</li>
+                <li>Бажані терміни та бюджетний діапазон</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <div class="brand brand--footer">
+            <img class="brand__logo" src="/favicon.svg" width="40" height="40" alt="" />
+            <span class="brand__text">
+              <strong>Quantum<span>Webs</span></strong>
+              <small>Офіційний партнер Shopify</small>
+            </span>
+          </div>
+          <p class="muted">© <span id="year"></span> Усі права захищені.</p>
+        </div>
+
+        <div class="footer__links">
+          <a href="/#solutions">AI-рішення</a>
+          <a href="/integrations">Інтеграції</a>
+          <a href="/blog">Блог</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Контакти</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- TOAST / MODAL -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Повідомлення">
+      <div class="modal__backdrop" data-close="1"></div>
+      <div class="modal__panel" role="document">
+        <h3>Дякуємо!</h3>
+        <p>Заявку отримано. Ми зв’яжемося з вами найближчим часом.</p>
+        <button class="btn btn--ghost" data-close="1">Закрити</button>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript">Для повної взаємодії потрібен JavaScript.</div>
+    </noscript>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>

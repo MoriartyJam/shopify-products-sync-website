@@ -110,12 +110,12 @@ sideItems.forEach(a => {
   // Toast
   const toast = $("#toast");
   let toastTimer = null;
-  function showToast(text) {
+  function showToast(text, duration = 2400) {
     if (!toast) return;
     toast.textContent = text;
     toast.classList.add("is-show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("is-show"), 2400);
+    toastTimer = setTimeout(() => toast.classList.remove("is-show"), duration);
   }
 
   // Modal
@@ -254,19 +254,55 @@ sideItems.forEach(a => {
     });
 
     casesViewport.addEventListener("mouseenter", stopCaseAuto);
-    casesViewport.addEventListener("mouseleave", startCaseAuto);
+    casesViewport.addEventListener("mouseleave", () => { if (!casesViewport.closest("[hidden]")) startCaseAuto(); });
     casesViewport.addEventListener("focusin", stopCaseAuto);
-    casesViewport.addEventListener("focusout", startCaseAuto);
+    casesViewport.addEventListener("focusout", () => { if (!casesViewport.closest("[hidden]")) startCaseAuto(); });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stopCaseAuto();
+      if (document.hidden || casesViewport.closest("[hidden]")) stopCaseAuto();
       else startCaseAuto();
     });
 
     window.addEventListener("resize", () => setCasePage(casePageIndex));
 
     setCasePage(0);
-    startCaseAuto();
+    if (!casesViewport.closest("[hidden]")) startCaseAuto();
+  }
+
+  // Cases tabs (AI-рішення / Інтеграції)
+  const tabBtns = $$(".tabs__btn");
+  function activateTab(name, focus) {
+    tabBtns.forEach((btn) => {
+      const on = btn.dataset.tab === name;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
+      if (on && focus) btn.focus();
+    });
+    if (name === "int" && casesTrack) {
+      setCasePage(0);
+      startCaseAuto();
+    } else {
+      stopCaseAuto();
+    }
+  }
+  if (tabBtns.length) {
+    tabBtns.forEach((btn, i) => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const next = tabBtns[(i + (e.key === "ArrowRight" ? 1 : -1) + tabBtns.length) % tabBtns.length];
+        activateTab(next.dataset.tab, true);
+      });
+    });
+    // Solution cards and #case-… links always open the AI tab
+    $$("[data-tab-target]").forEach((a) => {
+      a.addEventListener("click", () => activateTab(a.dataset.tabTarget));
+    });
+    const hash = window.location.hash;
+    if (hash.startsWith("#case-")) activateTab("ai");
   }
 
   // Reviews slider
@@ -325,21 +361,71 @@ sideItems.forEach(a => {
   }
 
   function validateContact(form) {
-    const name = $("#name")?.value.trim() || "";
-    const email = $("#email")?.value.trim() || "";
-    const message = $("#message")?.value.trim() || "";
+    const name = $("#name", form)?.value.trim() || "";
+    const email = $("#email", form)?.value.trim() || "";
+    const message = $("#message", form)?.value.trim() || "";
+    const storeField = $("#store_url", form);
+    const platformField = $("#platform", form);
+    const store = storeField?.value.trim() || "";
+    const platform = platformField?.value || "";
 
     let ok = true;
 
-    setErr("name", "");
-    setErr("email", "");
-    setErr("message", "");
+    ["name", "email", "message", "store_url", "platform"].forEach((f) => setErr(f, ""));
 
-    if (name.length < 2) { setErr("name", "Вкажи ім’я (мін. 2 символи)."); ok = false; }
-    if (!/^\S+@\S+\.\S+$/.test(email)) { setErr("email", "Вкажи коректний e-mail."); ok = false; }
-    if (message && message.length < 10) { setErr("message", "Опиши задачу детальніше (мін. 10 символів) або залиш поле порожнім."); ok = false; }
+    if (name.length < 2) { setErr("name", "Вкажіть ім’я (мін. 2 символи)."); ok = false; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { setErr("email", "Вкажіть коректний e-mail."); ok = false; }
+    if (storeField && !/^\S+\.\S+$/.test(store)) { setErr("store_url", "Вкажіть адресу магазину, напр. yourstore.com."); ok = false; }
+    if (platformField && !platform) { setErr("platform", "Оберіть платформу."); ok = false; }
+    if (message && message.length < 10) { setErr("message", "Опишіть задачу детальніше (мін. 10 символів) або залиште поле порожнім."); ok = false; }
 
     return ok;
+  }
+
+  // Platform "Інша" → show Shopify-only notice
+  const platformSelect = $("#platform");
+  const platformWarn = $("#platformWarn");
+  if (platformSelect && platformWarn) {
+    platformSelect.addEventListener("change", () => {
+      platformWarn.hidden = platformSelect.value !== "other";
+    });
+  }
+
+  // UTM / click ids: remember from landing URL for the whole session
+  const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"];
+  const UTM_STORE = "qw_utm";
+  (function captureUtm() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const found = {};
+      UTM_KEYS.forEach((k) => { const v = params.get(k); if (v) found[k] = v; });
+      if (Object.keys(found).length) sessionStorage.setItem(UTM_STORE, JSON.stringify(found));
+    } catch { /* storage unavailable */ }
+  })();
+  function getUtm() {
+    try { return JSON.parse(sessionStorage.getItem(UTM_STORE) || "{}"); } catch { return {}; }
+  }
+
+  function collectLead(form) {
+    const fd = new FormData(form);
+    const data = {};
+    fd.forEach((value, key) => {
+      if (key === "interests") return;
+      data[key] = String(value).trim();
+    });
+    data.interests = fd.getAll("interests").join(", ");
+    return { ...data, ...getUtm(), referrer: document.referrer || "" };
+  }
+
+  // GA4 / Google Ads event with lead parameters (GA4 picks it up once a G- tag is configured)
+  function trackLead(payload) {
+    if (typeof window.gtag !== "function") return;
+    window.gtag("event", "generate_lead", {
+      platform: payload.platform || "",
+      orders_volume: payload.orders_volume || "",
+      interests: payload.interests || "",
+      page_path: window.location.pathname
+    });
   }
 
   async function sendLeadToGoogleSheets(payload) {
@@ -349,37 +435,18 @@ sideItems.forEach(a => {
       page_url: window.location.href
     };
 
-    // Preferred: normal CORS request with readable response.
-    try {
-      const res = await fetch(LEADS_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json;charset=UTF-8" },
-        body: JSON.stringify(body)
-      });
+    // Same-origin request to our own /api/lead proxy: any failure must surface to the user.
+    const res = await fetch(LEADS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json;charset=UTF-8" },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-      const raw = await res.text();
-      if (raw) {
-        try {
-          const data = JSON.parse(raw);
-          if (data && data.result === "error") {
-            throw new Error(data.message || "Apps Script returned error");
-          }
-        } catch {
-          // Non-JSON response is acceptable for Apps Script web apps.
-        }
-      }
-      return;
-    } catch {
-      // Fallback for Apps Script deployments without CORS headers.
-      await fetch(LEADS_ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        body: JSON.stringify(body)
-      });
-    }
+    const raw = await res.text();
+    let data = null;
+    try { data = raw ? JSON.parse(raw) : null; } catch { /* non-JSON is fine */ }
+    if (data && data.result === "error") throw new Error(data.message || "Lead endpoint error");
   }
 
   function gtagReportConversion(url) {
@@ -449,13 +516,11 @@ sideItems.forEach(a => {
       e.preventDefault();
 
       if (!validateContact(contactForm)) {
-        showToast("Перевір поля у формі 👀");
+        showToast("Перевірте поля у формі 👀");
         return;
       }
 
-      gtagReportConversion();
-
-      const payload = Object.fromEntries(new FormData(contactForm).entries());
+      const payload = collectLead(contactForm);
       const submitBtn = contactForm.querySelector("button[type=\"submit\"]");
       const oldBtnText = submitBtn?.textContent || "Надіслати";
 
@@ -466,11 +531,15 @@ sideItems.forEach(a => {
 
       try {
         await sendLeadToGoogleSheets(payload);
+        // Count conversions only for leads that were actually delivered.
+        gtagReportConversion();
+        trackLead(payload);
         contactForm.reset();
+        if (platformWarn) platformWarn.hidden = true;
         showToast("Заявку надіслано ✅");
         openModal();
       } catch {
-        showToast("Помилка відправки. Спробуй ще раз.");
+        showToast("Не вдалося надіслати заявку. Спробуйте ще раз або напишіть на quantumwebs.official@gmail.com", 7000);
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
