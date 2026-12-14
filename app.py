@@ -276,7 +276,9 @@ def sitemap():
 def lead():
     endpoint = os.getenv("QW_LEADS_ENDPOINT", "").strip()
     if not endpoint:
+        app.logger.error("LEAD ERROR: QW_LEADS_ENDPOINT is not set")
         return jsonify({"result": "error", "message": "QW_LEADS_ENDPOINT is not set"}), 500
+    endpoint_host = urlparse(endpoint).netloc or "invalid-url"
 
     payload = request.get_json(silent=True) or {}
     body = json.dumps(payload).encode("utf-8")
@@ -291,15 +293,18 @@ def lead():
         with urllib.request.urlopen(req, timeout=15) as resp:
             raw = resp.read().decode("utf-8") if resp else ""
     except urllib.error.HTTPError as e:
-        raw = e.read().decode("utf-8") if e.fp else ""
+        raw = e.read().decode("utf-8", "replace") if e.fp else ""
+        app.logger.error("LEAD ERROR: %s answered HTTP %s: %s", endpoint_host, e.code, raw[:500])
         return jsonify({"result": "error", "message": f"HTTP {e.code}", "details": raw}), 502
     except Exception as e:
+        app.logger.error("LEAD ERROR: request to %s failed: %r", endpoint_host, e)
         return jsonify({"result": "error", "message": str(e)}), 502
 
     if raw:
         try:
             data = json.loads(raw)
             if isinstance(data, dict) and data.get("result") == "error":
+                app.logger.error("LEAD ERROR: %s returned error: %s", endpoint_host, raw[:500])
                 return jsonify(data), 502
         except Exception:
             pass
