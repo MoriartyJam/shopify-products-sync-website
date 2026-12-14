@@ -5,6 +5,7 @@ import json
 import urllib.request
 import urllib.error
 from urllib.parse import urlparse
+from html import escape as html_escape
 
 app = Flask(__name__, static_folder=".")
 BLOG_CONTENT_DIR = os.path.join(app.root_path, "content", "blog")
@@ -272,44 +273,157 @@ def sitemap():
     return Response(body, mimetype="application/xml; charset=utf-8")
 
 
-@app.route("/api/lead", methods=["POST"])
-def lead():
+LEAD_LABELS = {
+    "platform": {"shopify": "Shopify", "shopify_plus": "Shopify Plus", "other": "Інша"},
+    "orders_volume": {"lt100": "до 100", "100-500": "100–500", "500-2000": "500–2000", "gt2000": "понад 2000"},
+    "interests": {
+        "abandoned_checkout": "Кинуті чекаути",
+        "churn": "Прогноз відтоку",
+        "stock": "Розумні залишки",
+        "discounts": "Розумні знижки",
+        "returns": "Ризик повернення",
+        "integrations": "Інтеграції",
+        "other": "Інше",
+    },
+}
+
+
+def _lead_value(payload: dict, key: str) -> str:
+    return str(payload.get(key, "") or "").strip()
+
+
+def format_lead_for_telegram(payload: dict) -> str:
+    esc = html_escape
+    platform = _lead_value(payload, "platform")
+    volume = _lead_value(payload, "orders_volume")
+    interests = [i.strip() for i in _lead_value(payload, "interests").split(",") if i.strip()]
+    interests_h = ", ".join(LEAD_LABELS["interests"].get(i, i) for i in interests)
+
+    lines = ["🆕 <b>Нова заявка з сайту</b>", ""]
+
+    def add(label, value):
+        if value:
+            lines.append(f"<b>{label}:</b> {esc(value)}")
+
+    add("Ім’я", _lead_value(payload, "name"))
+    add("E-mail", _lead_value(payload, "email"))
+    add("Telegram / телефон", _lead_value(payload, "messenger"))
+    add("Компанія", _lead_value(payload, "company"))
+    add("Магазин", _lead_value(payload, "store_url"))
+    add("Платформа", LEAD_LABELS["platform"].get(platform, platform))
+    add("Замовлень на місяць", LEAD_LABELS["orders_volume"].get(volume, volume))
+    add("Хоче автоматизувати", interests_h)
+
+    message = _lead_value(payload, "message")
+    if message:
+        lines += ["", "<b>Задача:</b>", esc(message[:1500])]
+
+    utm = [f"{k}={_lead_value(payload, k)}" for k in
+           ("utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid")
+           if _lead_value(payload, k)]
+    meta = []
+    if utm:
+        meta.append("<b>UTM:</b> " + esc(" · ".join(utm)))
+    add_page = _lead_value(payload, "page_url")
+    if add_page:
+        meta.append("<b>Сторінка:</b> " + esc(add_page[:300]))
+    ref = _lead_value(payload, "referrer")
+    if ref:
+        meta.append("<b>Referrer:</b> " + esc(ref[:300]))
+    if meta:
+        lines += [""] + meta
+    return "\n".join(lines)
+
+
+def send_lead_to_telegram(payload: dict) -> str | None:
+    """Returns None on success, error text on failure, 'skip' if not configured."""
+    token = os.getenv("TG_BOT_TOKEN", "").strip()
+    chat_id = os.getenv("TG_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        return "skip"
+    api_base = os.getenv("TG_API_BASE", "https://api.telegram.org").rstrip("/")
+    body = json.dumps({
+        "chat_id": chat_id,
+        "text": format_lead_for_telegram(payload),
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        f"{api_base}/bot{token}/sendMessage",
+        data=body,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8") or "{}")
+        if not data.get("ok"):
+            return f"Telegram answered: {data.get('description', data)}"
+        return None
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode("utf-8", "replace") if e.fp else ""
+        try:
+            raw = json.loads(raw).get("description", raw)
+        except Exception:
+            pass
+        return f"Telegram HTTP {e.code}: {raw[:300]}"
+    except Exception as e:
+        return f"Telegram request failed: {e!r}"
+
+
+def send_lead_to_sheet(payload: dict) -> str | None:
+    """Returns None on success, error text on failure, 'skip' if not configured."""
     endpoint = os.getenv("QW_LEADS_ENDPOINT", "").strip()
     if not endpoint:
-        app.logger.error("LEAD ERROR: QW_LEADS_ENDPOINT is not set")
-        return jsonify({"result": "error", "message": "QW_LEADS_ENDPOINT is not set"}), 500
+        return "skip"
     endpoint_host = urlparse(endpoint).netloc or "invalid-url"
-
-    payload = request.get_json(silent=True) or {}
-    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         endpoint,
-        data=body,
+        data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json;charset=UTF-8"},
         method="POST",
     )
-
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
-            raw = resp.read().decode("utf-8") if resp else ""
+            raw = resp.read().decode("utf-8", "replace") if resp else ""
     except urllib.error.HTTPError as e:
         raw = e.read().decode("utf-8", "replace") if e.fp else ""
-        app.logger.error("LEAD ERROR: %s answered HTTP %s: %s", endpoint_host, e.code, raw[:500])
-        return jsonify({"result": "error", "message": f"HTTP {e.code}", "details": raw}), 502
+        return f"{endpoint_host} answered HTTP {e.code}: {raw[:300]}"
     except Exception as e:
-        app.logger.error("LEAD ERROR: request to %s failed: %r", endpoint_host, e)
-        return jsonify({"result": "error", "message": str(e)}), 502
+        return f"request to {endpoint_host} failed: {e!r}"
+    try:
+        data = json.loads(raw) if raw else None
+    except Exception:
+        data = None
+    if isinstance(data, dict) and data.get("result") == "error":
+        return f"{endpoint_host} returned error: {raw[:300]}"
+    return None
 
-    if raw:
-        try:
-            data = json.loads(raw)
-            if isinstance(data, dict) and data.get("result") == "error":
-                app.logger.error("LEAD ERROR: %s returned error: %s", endpoint_host, raw[:500])
-                return jsonify(data), 502
-        except Exception:
-            pass
 
-    return jsonify({"result": "ok"})
+@app.route("/api/lead", methods=["POST"])
+def lead():
+    payload = request.get_json(silent=True) or {}
+    if not isinstance(payload, dict):
+        return jsonify({"result": "error", "message": "Invalid payload"}), 400
+
+    results = {
+        "telegram": send_lead_to_telegram(payload),
+        "sheet": send_lead_to_sheet(payload),
+    }
+    configured = {k: v for k, v in results.items() if v != "skip"}
+    if not configured:
+        app.logger.error("LEAD ERROR: no lead destination configured (set TG_BOT_TOKEN + TG_CHAT_ID and/or QW_LEADS_ENDPOINT)")
+        return jsonify({"result": "error", "message": "No lead destination configured"}), 500
+
+    for name, err in configured.items():
+        if err:
+            app.logger.error("LEAD ERROR [%s]: %s", name, err)
+
+    delivered = [name for name, err in configured.items() if err is None]
+    if not delivered:
+        # 500 (not 502): the hosting proxy replaces 502 bodies with its own page.
+        return jsonify({"result": "error", "message": "Lead was not delivered"}), 500
+    return jsonify({"result": "ok", "delivered": delivered})
 
 
 @app.route("/<path:path>")
