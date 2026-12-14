@@ -400,6 +400,8 @@ def send_lead_to_sheet(payload: dict) -> str | None:
     return None
 
 
+# Note: the hosting proxy (seenode) rewrites /api/* paths, so the form posts to /lead.
+@app.route("/lead", methods=["POST"])
 @app.route("/api/lead", methods=["POST"])
 def lead():
     payload = request.get_json(silent=True) or {}

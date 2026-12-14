@@ -350,7 +350,7 @@ sideItems.forEach(a => {
 
   // Contact form validation (demo)
   const contactForm = $("#contactForm");
-  const LEADS_ENDPOINT = "/api/lead";
+  const LEADS_ENDPOINT = "/lead"; // not /api/*: the hosting proxy rewrites those paths
   const GOOGLE_ADS_LEAD_SEND_TO = "AW-11056829836/S8gUCI3R-fUbEIyrp5gp";
   const GOOGLE_ADS_CONTACT_SEND_TO = "AW-11056829836/aGJnCNu0h_YbEIyrp5gp";
   const GOOGLE_ADS_BLITZ_SEND_TO = "AW-11056829836/hRgZCMrEh_YbEIyrp5gp";
