@@ -1874,3 +1874,53 @@ h3{ font-weight: 700; letter-spacing: -.005em; }
 .blog-card h2, .blog-content h2{ font-family: "Onest", "Segoe UI", sans-serif; font-weight: 700; letter-spacing: -.01em; }
 .blog-card h2{ font-size: clamp(19px, 1.7vw, 23px); }
 .blog-article h1{ font-size: clamp(26px, 3vw, 40px); letter-spacing: -.02em; }
+
+/* Contact section polish */
+.contact{ grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 24px; }
+.contact__info{ position: sticky; top: 96px; }
+.contact__form{ color: var(--text); gap: 18px 16px; align-items: start; }
+.contact__form .field{ gap: 8px; }
+.checks legend{ color: var(--text); font-weight: 700; margin-bottom: 10px; }
+.error:empty{ display: none; }
+.error{ min-height: 0; }
+.field input, .field select{
+  height: 50px;
+  padding: 0 14px;
+  line-height: normal;
+  font-size: 15px;
+}
+.field select{
+  -webkit-appearance: none; appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235B6382' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.field select:invalid, .field select option[value=""]{ color: var(--muted); }
+.field select option{ color: var(--text); }
+.field textarea{ padding: 12px 14px; min-height: 120px; font-size: 15px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder{ color: #8a90a8; }
+.check{ padding: 9px 14px; font-size: 14px; }
+.form-warn{ margin: -4px 0 0; }
+.section--dark .infoCard{ padding: 24px; }
+.section--dark .infoCard p{ margin: 0 0 10px; line-height: 1.5; }
+.section--dark .infoCard a[href^="mailto:"]{ overflow-wrap: anywhere; }
+.section--dark .infoCard__links{ margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+
+@media (max-width: 940px){
+  .contact{ grid-template-columns: 1fr; }
+  .contact__info{ position: static; }
+}
+@media (max-width: 760px){
+  .contact__form{ gap: 14px; }
+  .contact__form .btn{ width: 100%; justify-self: stretch; min-height: 50px; }
+  .check{ padding: 8px 12px; font-size: 13.5px; }
+  #message{ min-height: 130px; }
+}
+.check input[type="checkbox"]{ height: auto; width: 16px; height: 16px; padding: 0; }
+@media (max-width: 760px){
+  .checks{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .checks legend{ grid-column: 1 / -1; }
+  .check{ width: 100%; border-radius: 12px; }
+}
