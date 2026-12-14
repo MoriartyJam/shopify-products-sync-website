@@ -47,15 +47,24 @@
   </script>
 </head>
 <body>
-  <main class="section blog-page">
+{% include "_site_header.html" %}
+  <main class="section blog-page" id="main">
     <div class="container blog-container">
       <p class="blog-back"><a class="btn btn--ghost" href="/blog">← Усі статті</a></p>
       <article class="panel panel--glass blog-article">
         <h1>{{ post.title }}</h1>
-        <p class="muted blog-meta">Опубліковано: {{ post.published_human }} | Оновлено: {{ post.updated_human }}</p>
+        <p class="muted blog-meta">Опубліковано: {{ post.published_human }}{% if post.updated_iso != post.published_iso %} · Оновлено: {{ post.updated_human }}{% endif %}</p>
         <div class="blog-content">{{ post.content_html | safe }}</div>
       </article>
+      <aside class="blog-cta">
+        <div>
+          <h2>Хочете знати, де ваш магазин втрачає гроші?</h2>
+          <p>Подивимося на дані вашого Shopify і покажемо, з якого процесу почати AI-автоматизацію. Безкоштовно.</p>
+        </div>
+        <a class="btn" href="/#contact">Отримати безкоштовний AI-аудит</a>
+      </aside>
     </div>
   </main>
+{% include "_site_footer.html" %}
 </body>
 </html>

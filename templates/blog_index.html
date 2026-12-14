@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Блог про інтеграції Shopify | QuantumWebs</title>
-  <meta name="description" content="Практичні статті про інтеграції Shopify з 1С, BAS, Торгсофт та іншими системами для SEO і продажів." />
+  <title>Блог про AI-автоматизацію та інтеграції Shopify | QuantumWebs</title>
+  <meta name="description" content="Практичні статті про AI-автоматизацію Shopify-магазинів, товари, колекції та інтеграції з 1С, BAS і Торгсофт." />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <link rel="canonical" href="{{ canonical_url }}" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Блог про інтеграції Shopify | QuantumWebs" />
-  <meta property="og:description" content="Статті про синхронізацію товарів, цін, залишків та замовлень у Shopify." />
+  <meta property="og:title" content="Блог про AI-автоматизацію та інтеграції Shopify | QuantumWebs" />
+  <meta property="og:description" content="Практичні статті про AI-автоматизацію Shopify-магазинів, товари, колекції та інтеграції з 1С, BAS і Торгсофт." />
   <meta property="og:locale" content="uk_UA" />
   <meta property="og:url" content="{{ page_url }}" />
   <meta property="og:site_name" content="QuantumWebs" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Блог про інтеграції Shopify | QuantumWebs" />
-  <meta name="twitter:description" content="Статті про синхронізацію товарів, цін, залишків та замовлень у Shopify." />
+  <meta name="twitter:title" content="Блог про AI-автоматизацію та інтеграції Shopify | QuantumWebs" />
+  <meta name="twitter:description" content="Практичні статті про AI-автоматизацію Shopify-магазинів, товари, колекції та інтеграції з 1С, BAS і Торгсофт." />
   <meta name="twitter:url" content="{{ page_url }}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
@@ -26,7 +26,7 @@
     "@type": "Blog",
     "name": "Блог QuantumWebs",
     "url": {{ canonical_url | tojson }},
-    "description": "Практичні статті про інтеграції Shopify з 1С, BAS, Торгсофт та іншими системами для SEO і продажів.",
+    "description": "Практичні статті про AI-автоматизацію Shopify-магазинів, товари, колекції та інтеграції з 1С, BAS і Торгсофт.",
     "publisher": {
       "@type": "Organization",
       "name": "QuantumWebs",
@@ -36,12 +36,12 @@
   </script>
 </head>
 <body>
-  <main class="section blog-page">
+{% include "_site_header.html" %}
+  <main class="section blog-page" id="main">
     <div class="container blog-container">
       <div class="section__head blog-head">
         <h1>Блог QuantumWebs</h1>
-        <p>Практичні поради взаємодії с продуктамі і інтеграціями з іншімі сервісами.</p>
-        <div class="blog-head__actions"><a class="btn btn--ghost" href="/">← На головну</a></div>
+        <p>Практичні статті про AI-автоматизацію Shopify-магазинів, роботу з товарами та інтеграції з обліковими системами.</p>
       </div>
 
       {% if posts %}
@@ -62,5 +62,6 @@
       {% endif %}
     </div>
   </main>
+{% include "_site_footer.html" %}
 </body>
 </html>
