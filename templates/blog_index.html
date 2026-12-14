@@ -18,6 +18,7 @@
   <meta name="twitter:title" content="Блог про інтеграції Shopify | QuantumWebs" />
   <meta name="twitter:description" content="Статті про синхронізацію товарів, цін, залишків та замовлень у Shopify." />
   <meta name="twitter:url" content="{{ page_url }}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">
   {
@@ -49,7 +50,7 @@
         <article class="card blog-card">
           <h2><a href="/blog/{{ post.slug }}">{{ post.title }}</a></h2>
           <p>{{ post.description }}</p>
-          <p class="muted">Опубліковано: {{ post.published_human }}</p>
+          <p class="muted">{% if post.updated_iso != post.published_iso %}Оновлено: {{ post.updated_human }}{% else %}Опубліковано: {{ post.published_human }}{% endif %}</p>
           <div class="blog-card__actions">
             <a class="btn btn--sm" href="/blog/{{ post.slug }}">Читати статтю</a>
           </div>
